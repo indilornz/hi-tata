@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sister Dino! 🦖🎀</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #fce7f3, #e0f2fe);
+            color: #1e3a8a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+        /* Efek Hiasan Latar Belakang Cepat */
+        .decor {
+            position: absolute;
+            font-size: 24px;
+            opacity: 0.3;
+            animation: floatDecor 4s infinite ease-in-out;
+        }
+        @keyframes floatDecor {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.1); }
+        }
+        .container {
+            width: 90%;
+            max-width: 400px;
+            height: 550px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            border: 4px solid #f9a8d4;
+            z-index: 10;
+        }
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+        }
+        .slide.active {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            color: #db2777;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+        p {
+            font-size: 16px;
+            line-height: 1.5;
+            color: #4b5563;
+        }
+        
+        /* Visual Pengganti Gambar: Dino Cantik Kilat */
+        .visual-dino {
+            position: relative;
+            font-size: 80px;
+            margin: 20px 0;
+            animation: bounce 2s infinite ease-in-out;
+            user-select: none;
+        }
+        .ribbon {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 35px;
+        }
+        
+        .gift-box {
+            font-size: 100px;
+            cursor: pointer;
+            transition: transform 0.1s;
+            user-select: none;
+            margin: 20px 0;
+            animation: pulse 1.5s infinite;
+        }
+        .gift-box:active {
+            transform: scale(0.9);
+        }
+        .btn {
+            background: #db2777;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-family: 'Fredoka One', cursive;
+            font-size: 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-top: 25px;
+            box-shadow: 0 5px 10px rgba(219, 39, 119, 0.3);
+            transition: 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn:hover {
+            background: #be185d;
+            transform: translateY(-2px);
+        }
+        .click-count {
+            margin-top: 10px;
+            font-weight: bold;
+            color: #db2777;
+        }
+        
+        /* Animasi Kilat */
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-15px) scale(1.05); }
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Hiasan Belakang Biar Rame Tanpa Bikin Lemot -->
+<div class="decor" style="top: 10%; left: 10%; animation-delay: 0s;">🌸</div>
+<div class="decor" style="top: 20%; right: 15%; animation-delay: 1s;">✨</div>
+<div class="decor" style="bottom: 15%; left: 15%; animation-delay: 2s;">💖</div>
+<div class="decor" style="bottom: 10%; right: 10%; animation-delay: 0.5s;">🦕</div>
+
+<div class="container">
+    <!-- SLIDE 1: Klik Kado 5 Kali -->
+    <div class="slide active" id="slide1">
+        <h1>Ada Paket Spesial! 🎁🔗</h1>
+        <p>Dino cantik kirim paket kilat buat kamu. Coba ketuk kadonya 5 kali untuk membukanya!</p>
+        <div class="gift-box" id="gift" onclick="clickGift()">🎁</div>
+        <div class="click-count" id="clickText">Sisa klik: 5</div>
+    </div>
+
+    <!-- SLIDE 2 -->
+    <div class="slide" id="slide2">
+        <div class="visual-dino">
+            🦖<span class="ribbon">🎀</span>
+        </div>
+        <h1>Happy Birthday, Sis!</h1>
+        <p>Selamat bertambah usia, sister dino! Semoga harimu penuh keajaiban dan keberkah an dari allah.</p>
+        <button class="btn" onclick="nextSlide(3)">Lanjut! 👉</button>
+    </div>
+
+    <!-- SLIDE 3 -->
+    <div class="slide" id="slide3">
+        <div class="visual-dino">
+            🦕<span class="ribbon">🌸</span>
+        </div>
+        <h1>Jangan Punah Ya!</h1>
+        <p>Tetap jadi *sister* yang ceria, baik hati, dan selalu merepotkan. Dunia ini butuh lebih banyak energi receh kayak kamu untuk mencairkan sister stecu kek saya!</p>
+        <button class="btn" onclick="nextSlide(4)">Mau tau doa lainnya? 👉</button>
+    </div>
+
+    <!-- SLIDE 4 -->
+    <div class="slide" id="slide4">
+        <div class="visual-dino" style="animation-duration: 1.2s;">
+            🕊️<span style="position:absolute; left:20px; font-size:40px;">🦖</span>
+        </div>
+        <h1>Terbang Tinggi!</h1>
+        <p>Semoga cita-cita dan impianmu bisa terbang tinggi setinggi langit, dan semua urusanmu dipermudah selalu! *Go grab your dreams!*</p>
+        <button class="btn" onclick="nextSlide(5)">Terakhir nih... 👉</button>
+    </div>
+
+    <!-- SLIDE 5: Respon WhatsApp -->
+    <div class="slide" id="slide5">
+        <div class="visual-dino">
+            🦖<span style="position:absolute; top:-10px; left:30px; font-size:40px;">🎂</span>
+        </div>
+        <h1>Kasih Tahu Aku!</h1>
+        <p>Gimana? Suka ga sama ucapan Dino cantik digital ini? jangan terharu ya karena ini project roro jonggrang yang baru aku buat balik dari Bandung.Kasih reaksi kamu ke WhatsApp aku ya kalau ga nanti aku pakai kekuatan ubur-ubur buat dret dret kamu huh rasakan!</p>
+        <a href="#" id="waLink" class="btn" onclick="sendWhatsApp(event)">Kirim Balasan ke WA 💬</a>
+    </div>
+</div>
+
+<script>
+    let giftClicks = 5;
+
+    function clickGift() {
+        giftClicks--;
+        const clickText = document.getElementById('clickText');
+        const gift = document.getElementById('gift');
+        
+        if (giftClicks > 0) {
+            clickText.innerText = `Sisa klik: ${giftClicks}`;
+            gift.style.transform = 'scale(0.8) rotate(5deg)';
+            setTimeout(() => gift.style.transform = 'scale(1) rotate(0deg)', 100);
+        } else {
+            clickText.innerText = "Terbuka! 🎉";
+            gift.innerHTML = '🦖✨';
+            gift.style.animation = 'none';
+            setTimeout(() => {
+                nextSlide(2);
+            }, 600);
+        }
+    }
+
+    function nextSlide(slideNumber) {
+        const slides = document.querySelectorAll('.slide');
+        slides.forEach(slide => slide.classList.remove('active'));
+        document.getElementById(`slide${slideNumber}`).classList.add('active');
+    }
+
+    function sendWhatsApp(event) {
+        event.preventDefault();
+        
+        // Nomor WhatsApp kamu sudah berhasil dimasukkan di sini
+        const nomorWA = "6281222321298"; 
+        
+        const teksPesan = "Makasih banyak ya ucapan dino cantik-nya! Lucu dan super responsif banget webnya! Aku suka kado kejutan di awal tadi 🦖💖";
+        const urlWA = `https://api.whatsapp.com/send?phone=${nomorWA}&text=${encodeURIComponent(teksPesan)}`;
+        window.open(urlWA, '_blank');
+    }
+</script>
+
+</body>
+</html>
